@@ -1,1 +1,1 @@
-export type TechType = "Next.js" | "Tailwind CSS" | "Three.js"
+export type TechType = "Next.js" | "Tailwind CSS" | "Three.js" | "React Native" | "Expo"
