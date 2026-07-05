@@ -58,7 +58,7 @@ Inventario de todos los componentes Astro en `src/components/`.
 
 **Props:** Ninguna
 
-**Descripcion:** Seccion "Sobre mi" con descripcion personal.
+**Descripcion:** Seccion "Sobre mi" con descripcion personal y educacion. Anios de experiencia se calculan automaticamente desde 2019.
 
 ---
 
@@ -66,7 +66,7 @@ Inventario de todos los componentes Astro en `src/components/`.
 
 **Props:** Ninguna
 
-**Descripcion:** Componente para mostrar foto de perfil.
+**Descripcion:** Componente para mostrar foto de perfil con animaciones SVG.
 
 ---
 
@@ -74,7 +74,7 @@ Inventario de todos los componentes Astro en `src/components/`.
 
 **Props:** Ninguna
 
-**Descripcion:** Seccion de experiencia laboral. Renderiza lista de `ExperienceItem`.
+**Descripcion:** Seccion de experiencia laboral. Renderiza lista de `ExperienceItem` en orden cronologico inverso.
 
 ---
 
@@ -85,31 +85,33 @@ Inventario de todos los componentes Astro en `src/components/`.
 ```typescript
 interface Experience {
   company: string;
-  role: string;
-  period: string;
+  companyLogo?: string;
+  positionInTheCompany: string;
+  isCurrentCompany?: boolean;
+  startDate: Date;
+  endDate: Date;
   description: string;
-  technologies: TechType[];
-  logo?: string;
+  redirectLink?: string;
 }
 ```
 
-**Descripcion:** Card individual de experiencia laboral.
+**Descripcion:** Card individual de experiencia laboral con timeline visual. Logo con fondo negro para visibilidad.
 
 ---
 
-### Projects.astro
+### Freelance.astro
 
 **Props:** Ninguna
 
-**Descripcion:** Seccion de proyectos. Renderiza grid de `ProjectItem`.
+**Descripcion:** Seccion de proyectos freelance/personales. Incluye Our Llacta, Atlas San Juan, y Scoreboard EcuaVoley. Los proyectos pueden ocultarse con `visible: false`.
 
 ---
 
 ### TitleSection.astro
 
-**Props:** `title: string`
+**Props:** `title: string, icon?: "briefcase" | "link" | "code" | "user-check"`
 
-**Descripcion:** Titulo decorativo de seccion con linea.
+**Descripcion:** Titulo decorativo de seccion con icono.
 
 ---
 
@@ -121,32 +123,34 @@ interface Experience {
 
 ```typescript
 interface Project {
-  name: string;
-  description: string;
-  image: string;
-  technologies: TechType[];
-  demoUrl?: string;
-  repoUrl?: string;
+  photo: string;
+  title: string;
+  detail: string;
+  githubLink?: string;
+  projectLink?: string;
+  tags?: TechType[];
+  hideCode?: boolean;
+  visible?: boolean;
 }
 ```
 
-**Descripcion:** Card de proyecto con imagen, descripcion, y links.
+**Descripcion:** Card de proyecto con imagen, descripcion, y links. El campo `visible: false` oculta el proyecto.
 
 ---
 
 ### ProjectPhoto.astro
 
-**Props:** `src: string, alt: string`
+**Props:** `photo: string, alt?: string`
 
-**Descripcion:** Wrapper para fotos de proyecto con estilos consistentes.
+**Descripcion:** Wrapper para fotos de proyecto con hover effect. Usa `object-contain` para evitar cortes en logos.
 
 ---
 
 ### DetailProject.astro
 
-**Props:** `project: Project`
+**Props:** `title: string, detail: string, githubLink?: string, projectLink?: string, tags?: TechType[], hideCode?: boolean`
 
-**Descripcion:** Vista expandida de detalle de proyecto (usado en modal/overlay).
+**Descripcion:** Vista expandida de detalle de proyecto con tech labels. El campo `hideCode: true` oculta el boton de Code.
 
 ---
 
@@ -156,32 +160,32 @@ interface Project {
 
 **Props:**
 - `variant?: 'primary' | 'secondary'` (default: 'primary')
-- `href?: string`
-- `target?: string`
+- `showLeftIcon?: boolean`
+- `leftIcon?: 'github' | 'link'`
 
-**Descripcion:** Boton estilizado. Si tiene `href`, renderiza como `<a>`.
+**Descripcion:** Boton estilizado con soporte para iconos.
 
 ---
 
 ### LinkButton.astro
 
-**Props:** `href: string, icon?: string`
+**Props:** `href: string, label: string`
 
-**Descripcion:** Link estilizado como boton con icono opcional.
+**Descripcion:** Link estilizado como boton con flecha.
 
 ---
 
 ### LinkIcon.astro
 
-**Props:** `href: string, icon: string`
+**Props:** `href: string, icon?: "github" | "linkedin" | "mail"`
 
-**Descripcion:** Icono clickeable (GitHub, LinkedIn, etc).
+**Descripcion:** Icono circular clickeable para redes sociales.
 
 ---
 
 ### Tag.astro
 
-**Props:** `text: string`
+**Props:** Ninguna (usa slot)
 
 **Descripcion:** Chip/tag simple para labels.
 
@@ -191,19 +195,25 @@ interface Project {
 
 **Props:** `tech: TechType`
 
-**Descripcion:** Label especial para tecnologias con colores predefinidos.
+**Descripcion:** Label especial para tecnologias con colores y logos predefinidos.
+
+**Colores por tecnologia:**
+- `Next.js`, `Three.js`, `Expo`: fondo negro
+- `React`, `React Native`: fondo azul `#0074a6`
+- `AI`: fondo amarillo `bg-yellow-500`
+- otras: fondo azul oscuro `#133258`
 
 ---
 
 ## Usage Examples
 
-### Renderizar Projects
+### Renderizar Freelance
 
 ```astro
 ---
-import Projects from '../components/Projects.astro';
+import Freelance from '../components/Freelance.astro';
 ---
-<Projects />
+<Freelance />
 ```
 
 ### Renderizar WorkExperience
@@ -228,4 +238,10 @@ import Button from '../components/Button.astro';
 
 ## AI-First Changelog (Jul 2026)
 
-- Initial documentation creation
+- Add Freelance.astro component (replaces Projects.astro)
+- Add sparkles.svg for AI tag
+- AI tag now uses golden background (yellow-500) with sparkles icon
+- Add visible and hideCode props for ProjectItem and DetailProject
+- ProjectPhoto uses object-contain for logos
+- AboutMe calculates years of experience automatically from April 2019
+- ExperienceItem logo has black background for visibility

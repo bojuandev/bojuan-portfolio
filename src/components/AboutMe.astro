@@ -1,5 +1,9 @@
 ---
 import TitleSection from "./TitleSection.astro";
+
+const startDate = new Date(2019, 3, 1);
+const currentYear = new Date().getFullYear();
+const yearsOfExperience = currentYear - startDate.getFullYear();
 ---
 
 <section
@@ -13,15 +17,16 @@ import TitleSection from "./TitleSection.astro";
     >
         <div class="flex flex-col gap-4 px-2">
             <p>
-                I’m a Software Engineer with great skills in UX/UI. I have 6+
+                I'm a Software Engineer with great skills in UX/UI. I have {yearsOfExperience}+
                 years of experience building quality software with multiples
                 companies.
             </p>
             <p>
-                My main technologies include React, Astro, React Native,
-                Angular, Typescript, Node.js. I also have great knowledge in
-                Node, Express, Next js, Apollo, Figma and different design
-                tools.
+                My main technologies include React, React Native, TypeScript,
+                Next.js, and Node.js. I also work with modern backends like
+                Convex, Firebase, and Supabase. I have developed AI-powered
+                features including AI chatbots, audio generation, and video
+                tools, leveraging frameworks like Claude and custom AI integrations.
             </p>
 
             <div class="mt-3 ml-6">
@@ -47,7 +52,7 @@ import TitleSection from "./TitleSection.astro";
                             International University of La Rioja
                         </dt>
                         <dd class="font-poppins text-(--primary) text-xl">
-                            Master’s in User Experience Design
+                            Master's in User Experience Design
                         </dd>
                     </div>
                 </dl>

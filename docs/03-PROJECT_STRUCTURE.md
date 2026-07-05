@@ -23,9 +23,11 @@ bojuan-portfolio/
 │   └── pictures/
 │       ├── banco-pichincha.png
 │       ├── bryan-juanacio.webp
+│       ├── condorsoft-logo.svg
 │       ├── devsu.png
 │       ├── image-seo.webp
 │       ├── itzam.png
+│       ├── logo-atlas-san-juan.webp
 │       ├── logo-bojuan.webp
 │       └── Macbook-Air-localhost.png
 └── src/
@@ -81,7 +83,7 @@ Astro usa file-based routing. Cada archivo `.astro` en `src/pages/` se convierte
 - `ProfilePicture.astro` - Foto de perfil
 - `WorkExperience.astro` - Seccion experiencia laboral
 - `ExperienceItem.astro` - Item individual de experiencia
-- `Projects.astro` - Seccion proyectos
+- `Freelance.astro` - Seccion de proyectos freelance
 - `TitleSection.astro` - Titulo de seccion
 
 ### Project Components
@@ -100,4 +102,5 @@ Astro usa file-based routing. Cada archivo `.astro` en `src/pages/` se convierte
 
 ## AI-First Changelog (Jul 2026)
 
-- Initial documentation creation
+- Add Freelance.astro component (replaces Projects.astro)
+- Add condorsoft-logo.svg and logo-atlas-san-juan.webp

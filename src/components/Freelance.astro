@@ -1,0 +1,52 @@
+---
+import TitleSection from "./TitleSection.astro";
+import ProjectItem from "./ProjectItem.astro";
+import type { TechType } from "../types/tech";
+
+const projects = [
+  {
+    photo: "https://our-llacta.bojuan.dev/images/our-llacta-image.webp",
+    title: "Our Llacta - Tour Virtual 3D",
+    detail:
+      "This Virtual 3D Tour is an immersive cultural experience that brings to life the rich heritage of Ecuador's indigenous communities. Currently focused on the Shuar people, the project offers users a unique opportunity to explore traditional lifestyles, rituals, architecture, and landscapes in an interactive 3D environment.",
+    githubLink: "https://github.com/bojuandev/out-llacta",
+    projectLink: "https://our-llacta.bojuan.dev/",
+    tags: ["Next.js", "Tailwind CSS", "Three.js", "AI"] as TechType[],
+  },
+  {
+    photo: "/pictures/logo-atlas-san-juan.webp",
+    title: "Atlas San Juan",
+    detail:
+      "A map-centric tourism web application for San Juan de Riobamba, Ecuador. Features interactive 3D map exploration, points of interest discovery, category filtering, and a gamified 'Hangman' feature about local wildlife.",
+    projectLink: "https://www.bojuan.dev",
+    tags: ["Next.js", "Tailwind CSS", "Three.js", "AI"] as TechType[],
+    hideCode: true,
+  },
+  {
+    photo: "https://play-lh.googleusercontent.com/rqkJtriqZ8xfTDgcCgmRe79tAd8TOFxTH9DM6n91VfGnMbYFdFm67NLghmgRv8_w-0lt_qi4_LlFHfWn89bL=w416-h235-rw",
+    title: "Scoreboard EcuaVoley",
+    detail:
+      "A scoreboard application for the EcuaVoley game, allowing users to keep track of scores and match statistics in real-time. Download it from the Google Play Store.",
+    projectLink: "https://play.google.com/store/apps/details?id=com.anonymous.scoreboardecuavoley&hl=es_EC",
+    tags: ["React Native", "Expo"] as TechType[],
+  },
+  {
+    photo: "https://raw.githubusercontent.com/bojuandev/caPlay/main/androidApp/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    title: "caPlay",
+    detail:
+      "A Kotlin Multiplatform project targeting Android and iOS. Built with Jetpack Compose for modern, native UI on both platforms.",
+    githubLink: "https://github.com/bojuandev/caPlay",
+    tags: ["Kotlin", "Jetpack Compose", "iOS", "Android"] as TechType[],
+    visible: false,
+  },
+];
+---
+
+<section id="projects" class="flex flex-col justify-center max-w-5xl gap-8 m-auto mt-12 px-4 lg:px-0 scroll-mt-20 md:scroll-mt-24 lg:scroll-mt-32">
+  <TitleSection title="My projects" icon="code" />
+
+  <div class="flex flex-col gap-16">
+    {projects.filter((item) => item.visible !== false).map((item) => <ProjectItem {...item} />)}
+  </div>
+
+</section>
