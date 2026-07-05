@@ -2,7 +2,7 @@
 
 ## Components Overview
 
-Inventario de todos los componentes Astro en `src/components/`.
+Inventory of all Astro components in `src/components/`.
 
 ---
 
@@ -10,11 +10,11 @@ Inventario de todos los componentes Astro en `src/components/`.
 
 ### Layout.astro
 
-**Props:** Ninguna (layout principal)
+**Props:** None (main layout)
 
-**Descripcion:** Layout HTML base con metadata SEO, fonts, y estilos globales.
+**Description:** Base HTML layout with SEO metadata, fonts, and global styles.
 
-**Ubicacion:** `src/layouts/Layout.astro`
+**Location:** `src/layouts/Layout.astro`
 
 ---
 
@@ -22,25 +22,25 @@ Inventario de todos los componentes Astro en `src/components/`.
 
 ### Header.astro
 
-**Props:** Ninguna
+**Props:** None
 
-**Descripcion:** Navegacion principal del sitio. Incluye logo y links de seccion.
+**Description:** Main site navigation. Includes logo and section links.
 
 ---
 
 ### Footer.astro
 
-**Props:** Ninguna
+**Props:** None
 
-**Descripcion:** Footer con links a redes sociales y copyright.
+**Description:** Footer with social media links and copyright.
 
 ---
 
 ### BottomNavigation.astro
 
-**Props:** Ninguna
+**Props:** None
 
-**Descripcion:** Navegacion inferior fija para mobile. Solo visible en pantallas pequenas.
+**Description:** Fixed bottom navigation for mobile. Only visible on small screens.
 
 ---
 
@@ -48,33 +48,33 @@ Inventario de todos los componentes Astro en `src/components/`.
 
 ### MainInfo.astro
 
-**Props:** Ninguna
+**Props:** None
 
-**Descripcion:** Seccion principal con presentacion. Incluye titulo y descripcion breve.
+**Description:** Main presentation section. Includes title and brief description.
 
 ---
 
 ### AboutMe.astro
 
-**Props:** Ninguna
+**Props:** None
 
-**Descripcion:** Seccion "Sobre mi" con descripcion personal y educacion. Anios de experiencia se calculan automaticamente desde 2019.
+**Description:** "About me" section with personal description and education. Years of experience are calculated automatically from 2019.
 
 ---
 
 ### ProfilePicture.astro
 
-**Props:** Ninguna
+**Props:** None
 
-**Descripcion:** Componente para mostrar foto de perfil con animaciones SVG.
+**Description:** Component to display profile photo with SVG animations.
 
 ---
 
 ### WorkExperience.astro
 
-**Props:** Ninguna
+**Props:** None
 
-**Descripcion:** Seccion de experiencia laboral. Renderiza lista de `ExperienceItem` en orden cronologico inverso.
+**Description:** Work experience section. Renders list of `ExperienceItem` in reverse chronological order.
 
 ---
 
@@ -95,15 +95,15 @@ interface Experience {
 }
 ```
 
-**Descripcion:** Card individual de experiencia laboral con timeline visual. Logo con fondo negro para visibilidad.
+**Description:** Individual work experience card with visual timeline. Logo has black background for visibility.
 
 ---
 
 ### Freelance.astro
 
-**Props:** Ninguna
+**Props:** None
 
-**Descripcion:** Seccion de proyectos freelance/personales. Incluye Our Llacta, Atlas San Juan, y Scoreboard EcuaVoley. Los proyectos pueden ocultarse con `visible: false`.
+**Description:** Freelance/personal projects section. Includes Our Llacta, Atlas San Juan, and Scoreboard EcuaVoley. Projects can be hidden with `visible: false`.
 
 ---
 
@@ -111,7 +111,7 @@ interface Experience {
 
 **Props:** `title: string, icon?: "briefcase" | "link" | "code" | "user-check"`
 
-**Descripcion:** Titulo decorativo de seccion con icono.
+**Description:** Decorative section title with icon.
 
 ---
 
@@ -134,7 +134,7 @@ interface Project {
 }
 ```
 
-**Descripcion:** Card de proyecto con imagen, descripcion, y links. El campo `visible: false` oculta el proyecto.
+**Description:** Project card with image, description, and links. The `visible: false` field hides the project.
 
 ---
 
@@ -142,7 +142,7 @@ interface Project {
 
 **Props:** `photo: string, alt?: string`
 
-**Descripcion:** Wrapper para fotos de proyecto con hover effect. Usa `object-contain` para evitar cortes en logos.
+**Description:** Wrapper for project photos with hover effect. Uses `object-contain` to avoid cropping logos.
 
 ---
 
@@ -150,7 +150,7 @@ interface Project {
 
 **Props:** `title: string, detail: string, githubLink?: string, projectLink?: string, tags?: TechType[], hideCode?: boolean`
 
-**Descripcion:** Vista expandida de detalle de proyecto con tech labels. El campo `hideCode: true` oculta el boton de Code.
+**Description:** Expanded project detail view with tech labels. The `hideCode: true` field hides the Code button.
 
 ---
 
@@ -163,7 +163,7 @@ interface Project {
 - `showLeftIcon?: boolean`
 - `leftIcon?: 'github' | 'link'`
 
-**Descripcion:** Boton estilizado con soporte para iconos.
+**Description:** Styled button with icon support.
 
 ---
 
@@ -171,7 +171,7 @@ interface Project {
 
 **Props:** `href: string, label: string`
 
-**Descripcion:** Link estilizado como boton con flecha.
+**Description:** Link styled as button with arrow.
 
 ---
 
@@ -179,15 +179,15 @@ interface Project {
 
 **Props:** `href: string, icon?: "github" | "linkedin" | "mail"`
 
-**Descripcion:** Icono circular clickeable para redes sociales.
+**Description:** Clickable circular icon for social networks.
 
 ---
 
 ### Tag.astro
 
-**Props:** Ninguna (usa slot)
+**Props:** None (uses slot)
 
-**Descripcion:** Chip/tag simple para labels.
+**Description:** Simple tag/chip for labels.
 
 ---
 
@@ -195,19 +195,19 @@ interface Project {
 
 **Props:** `tech: TechType`
 
-**Descripcion:** Label especial para tecnologias con colores y logos predefinidos.
+**Description:** Special label for technologies with predefined colors and logos.
 
-**Colores por tecnologia:**
-- `Next.js`, `Three.js`, `Expo`: fondo negro
-- `React`, `React Native`: fondo azul `#0074a6`
-- `AI`: fondo amarillo `bg-yellow-500`
-- otras: fondo azul oscuro `#133258`
+**Colors by technology:**
+- `Next.js`, `Three.js`, `Expo`: black background
+- `React`, `React Native`: blue background `#0074a6`
+- `AI`: yellow background `bg-yellow-500`
+- others: dark blue background `#133258`
 
 ---
 
 ## Usage Examples
 
-### Renderizar Freelance
+### Render Freelance
 
 ```astro
 ---
@@ -216,7 +216,7 @@ import Freelance from '../components/Freelance.astro';
 <Freelance />
 ```
 
-### Renderizar WorkExperience
+### Render WorkExperience
 
 ```astro
 ---
@@ -225,7 +225,7 @@ import WorkExperience from '../components/WorkExperience.astro';
 <WorkExperience />
 ```
 
-### Usar Button
+### Use Button
 
 ```astro
 ---

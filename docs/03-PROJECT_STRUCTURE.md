@@ -15,11 +15,13 @@ bojuan-portfolio/
 ├── tsconfig.json
 ├── README.md
 ├── AGENTS.md                      # AI-first documentation entry point
+├── docs/                          # AI-first documentation
+├── scripts/                        # Build scripts (CV generator)
 ├── public/                        # Static assets (copied to dist)
 │   ├── bojuan-logo.svg
 │   ├── favicon.svg
 │   ├── files/
-│   │   └── Bryan_Juanacio _CV_2025.pdf
+│   │   └── Bryan_Juanacio_CV.pdf
 │   └── pictures/
 │       ├── banco-pichincha.png
 │       ├── bryan-juanacio.webp
@@ -46,24 +48,24 @@ bojuan-portfolio/
 
 ### `public/`
 
-Archivos estaticos que se copian directamente a `dist/`:
-- Imagenes de proyectos
-- PDF del CV
-- Logos y favicon
+Static files that are copied directly to `dist/`:
+- Project images
+- CV PDF
+- Logos and favicon
 
 ### `src/assets/`
 
-Recursos importados en codigo (SVG):
-- Usados en componentes como `<img>` o via `import`
+Resources imported in code (SVG):
+- Used in components via `<img>` or `import`
 
 ---
 
 ## Pages Routing
 
-Astro usa file-based routing. Cada archivo `.astro` en `src/pages/` se convierte en una ruta:
+Astro uses file-based routing. Each `.astro` file in `src/pages/` becomes a route:
 
-| Archivo | Ruta |
-|---------|------|
+| File | Route |
+|------|-------|
 | `src/pages/index.astro` | `/` |
 | `src/pages/scoreboard-ecuavoley/privacy-policy.astro` | `/scoreboard-ecuavoley/privacy-policy` |
 
@@ -72,31 +74,31 @@ Astro usa file-based routing. Cada archivo `.astro` en `src/pages/` se convierte
 ## Component Categories
 
 ### Layout Components
-- `Layout.astro` - Layout principal con HTML, head, fonts
+- `Layout.astro` - Main layout with HTML, head, fonts
 
 ### Section Components
-- `Header.astro` - Navegacion header
+- `Header.astro` - Header navigation
 - `Footer.astro` - Footer
-- `BottomNavigation.astro` - Navegacion mobile
-- `MainInfo.astro` - Seccion info principal
-- `AboutMe.astro` - Seccion about
-- `ProfilePicture.astro` - Foto de perfil
-- `WorkExperience.astro` - Seccion experiencia laboral
-- `ExperienceItem.astro` - Item individual de experiencia
-- `Freelance.astro` - Seccion de proyectos freelance
-- `TitleSection.astro` - Titulo de seccion
+- `BottomNavigation.astro` - Mobile navigation
+- `MainInfo.astro` - Main info section
+- `AboutMe.astro` - About section
+- `ProfilePicture.astro` - Profile photo
+- `WorkExperience.astro` - Work experience section
+- `ExperienceItem.astro` - Individual experience item
+- `Freelance.astro` - Freelance projects section
+- `TitleSection.astro` - Section title
 
 ### Project Components
-- `ProjectItem.astro` - Item de proyecto
-- `ProjectPhoto.astro` - Foto de proyecto
-- `DetailProject.astro` - Detalle expandido de proyecto
+- `ProjectItem.astro` - Project item
+- `ProjectPhoto.astro` - Project photo
+- `DetailProject.astro` - Expanded project detail
 
 ### UI Components
-- `Button.astro` - Boton
-- `LinkButton.astro` - Link estilizado como boton
-- `LinkIcon.astro` - Link con icono
+- `Button.astro` - Button
+- `LinkButton.astro` - Link styled as button
+- `LinkIcon.astro` - Link with icon
 - `Tag.astro` - Tag/chip
-- `TechLabel.astro` - Label de tecnologia
+- `TechLabel.astro` - Technology label
 
 ---
 
@@ -104,3 +106,4 @@ Astro usa file-based routing. Cada archivo `.astro` en `src/pages/` se convierte
 
 - Add Freelance.astro component (replaces Projects.astro)
 - Add condorsoft-logo.svg and logo-atlas-san-juan.webp
+- Add scripts/ directory for CV generator

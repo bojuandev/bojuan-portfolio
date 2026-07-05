@@ -2,10 +2,10 @@
 
 ## Stack Overview
 
-| Categoria | Tecnologia | Version |
-|-----------|------------|---------|
+| Category | Technology | Version |
+|----------|------------|---------|
 | Framework | Astro | 7.0.6 |
-| Lenguaje | TypeScript | 5 |
+| Language | TypeScript | 5 |
 | Styling | Tailwind CSS | 4.3.2 |
 | Vite Plugin | @tailwindcss/vite | 4.3.2 |
 | Adapter | @astrojs/vercel (static) | 11.0.2 |
@@ -14,7 +14,7 @@
 
 ## Astro Configuration
 
-**Archivo:** `astro.config.mjs`
+**File:** `astro.config.mjs`
 
 ```javascript
 import { defineConfig } from 'astro/config';
@@ -32,15 +32,15 @@ export default defineConfig({
 
 ### Config Key Points
 
-- **output: 'static'** - Genera sitio estatico (HTML pre-rendered)
-- **adapter: vercel** - Despliegue en Vercel con soporte para Edge Network
-- **tailwindcss via vite** - Plugin de Vite para Tailwind 4
+- **output: 'static'** - Generates static site (pre-rendered HTML)
+- **adapter: vercel** - Deploy to Vercel with Edge Network support
+- **tailwindcss via vite** - Vite plugin for Tailwind 4
 
 ---
 
 ## TypeScript Configuration
 
-**Archivo:** `tsconfig.json`
+**File:** `tsconfig.json`
 
 ```json
 {
@@ -52,9 +52,9 @@ export default defineConfig({
 
 ### TypeScript Notes
 
-- Usa `astro/tsconfigs/strict` - Configuracion estricta de Astro
-- Archivos `.astro` tienen suporte nativo para TypeScript
-- Archivos en `src/types/` contienen tipos compartidos
+- Uses `astro/tsconfigs/strict` - Strict Astro configuration
+- `.astro` files have native TypeScript support
+- Files in `src/types/` contain shared types
 
 ---
 
@@ -62,8 +62,8 @@ export default defineConfig({
 
 ```
 dist/
-├── _astro/              # Assets compilados (CSS, JS)
-├── index.html           # Pagina principal
+├── _astro/              # Compiled assets (CSS, JS)
+├── index.html           # Main page
 └── scoreboard-ecuavoley/
     └── privacy-policy.html
 ```

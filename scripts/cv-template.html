@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Questrial&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Questrial', sans-serif;
+      font-size: 10px;
+      line-height: 1.5;
+      color: #333;
+      background: #fff;
+    }
+    .page {
+      padding: 25px 30px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      padding-bottom: 15px;
+      border-bottom: 3px solid #009DAE;
+      margin-bottom: 15px;
+    }
+    .photo-container {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #009DAE;
+      flex-shrink: 0;
+      background: #f0f0f0;
+    }
+    .photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+    .header-info {
+      flex: 1;
+    }
+    .name {
+      font-size: 24px;
+      font-weight: 800;
+      color: #009DAE;
+      margin-bottom: 2px;
+      letter-spacing: 0.5px;
+      font-family: 'Poppins', sans-serif;
+    }
+    .title {
+      font-size: 13px;
+      color: #FF4F6E;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-family: 'Poppins', sans-serif;
+    }
+    .summary {
+      font-size: 9px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* Contact Bar */
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding: 10px 15px;
+      background: linear-gradient(135deg, #009DAE 0%, #007a8a 100%);
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    .contact-item {
+      font-size: 8px;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .contact-icon {
+      width: 12px;
+      height: 12px;
+      fill: white;
+    }
+
+    /* Two Column Layout */
+    .two-column {
+      display: flex;
+      gap: 20px;
+    }
+    .left-column {
+      flex: 1.2;
+    }
+    .right-column {
+      flex: 0.8;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 15px;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #009DAE;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #009DAE;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Poppins', sans-serif;
+    }
+    .section-icon {
+      width: 14px;
+      height: 14px;
+      fill: #D4AF37;
+    }
+
+    /* Experience */
+    .experience-item {
+      margin-bottom: 12px;
+      padding-left: 10px;
+      border-left: 2px solid #FF4F6E;
+    }
+    .experience-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2px;
+    }
+    .company {
+      font-weight: 600;
+      color: #009DAE;
+      font-size: 11px;
+      font-family: 'Poppins', sans-serif;
+    }
+    .period {
+      font-size: 8px;
+      color: #888;
+      background: #f5f5f5;
+      padding: 2px 6px;
+      border-radius: 10px;
+    }
+    .position {
+      font-size: 9px;
+      color: #555;
+      font-weight: 600;
+      margin-bottom: 3px;
+      font-family: 'Poppins', sans-serif;
+    }
+    .description {
+      font-size: 8px;
+      color: #666;
+      line-height: 1.4;
+    }
+    .current-badge {
+      font-size: 7px;
+      background: #FF4F6E;
+      color: white;
+      padding: 1px 5px;
+      border-radius: 8px;
+      margin-left: 5px;
+      font-weight: 600;
+    }
+
+    /* Projects */
+    .project-item {
+      background: #f9f9f9;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-left: 3px solid #FF4F6E;
+    }
+    .project-name {
+      font-weight: 600;
+      color: #009DAE;
+      font-size: 10px;
+      margin-bottom: 3px;
+      font-family: 'Poppins', sans-serif;
+    }
+    .project-description {
+      font-size: 8px;
+      color: #666;
+      margin-bottom: 5px;
+      line-height: 1.4;
+    }
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-bottom: 5px;
+    }
+    .tech-tag {
+      font-size: 7px;
+      background: #009DAE;
+      color: white;
+      padding: 1px 5px;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+    }
+    .project-link {
+      font-size: 8px;
+      color: #FF4F6E;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Education */
+    .education-item {
+      margin-bottom: 8px;
+      padding: 6px 10px;
+      background: #f9f9f9;
+      border-radius: 4px;
+    }
+    .degree {
+      font-weight: 600;
+      font-size: 9px;
+      color: #333;
+      font-family: 'Poppins', sans-serif;
+    }
+    .institution {
+      font-size: 8px;
+      color: #666;
+    }
+
+    /* Tech Grid */
+    .tech-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .tech-item {
+      font-size: 7px;
+      background: linear-gradient(135deg, #009DAE 0%, #007a8a 100%);
+      color: white;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+    }
+
+    /* Languages */
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 8px;
+      background: #f9f9f9;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+    .lang-name {
+      font-weight: 600;
+      font-size: 9px;
+      color: #333;
+      font-family: 'Poppins', sans-serif;
+    }
+    .lang-level {
+      font-size: 8px;
+      color: #009DAE;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 15px;
+      padding-top: 10px;
+      border-top: 1px solid #eee;
+      text-align: center;
+      font-size: 7px;
+      color: #999;
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header with Photo -->
+    <div class="header">
+      <div class="photo-container">
+        <img src="<%= photo %>" alt="Bryan Juanacio" class="photo" />
+      </div>
+      <div class="header-info">
+        <div class="name"><%= name %></div>
+        <div class="title"><%= title %> | <%= yearsExperience %> years of experience</div>
+        <div class="summary"><%= summary %></div>
+      </div>
+    </div>
+
+    <!-- Contact Bar -->
+    <div class="contact-bar">
+      <div class="contact-item">
+        <span>📧</span> <%= email %>
+      </div>
+      <div class="contact-item">
+        <span>📱</span> <%= phone %>
+      </div>
+      <div class="contact-item">
+        <span>🌐</span> <%= website %>
+      </div>
+      <div class="contact-item">
+        <span>📍</span> <%= location %>
+      </div>
+      <div class="contact-item">
+        <span>💼</span> <%= linkedin %>
+      </div>
+    </div>
+
+    <!-- Two Column Layout -->
+    <div class="two-column">
+      <div class="left-column">
+        <!-- Work Experience -->
+        <div class="section">
+          <div class="section-title">
+            <span>💼</span> Work Experience
+          </div>
+          <% experience.forEach(function(exp) { %>
+          <div class="experience-item">
+            <div class="experience-header">
+              <span class="company"><%= exp.company %></span>
+              <span class="period"><%= exp.period %><% if (exp.isCurrent) { %><span class="current-badge">Current</span><% } %></span>
+            </div>
+            <div class="position"><%= exp.position %></div>
+            <div class="description"><%= exp.description %></div>
+          </div>
+          <% }); %>
+        </div>
+
+        <!-- Education -->
+        <div class="section">
+          <div class="section-title">
+            <span>🎓</span> Education
+          </div>
+          <% education.forEach(function(edu) { %>
+          <div class="education-item">
+            <div class="degree"><%= edu.degree %></div>
+            <div class="institution"><%= edu.institution %></div>
+          </div>
+          <% }); %>
+        </div>
+      </div>
+
+      <div class="right-column">
+        <!-- Projects -->
+        <div class="section">
+          <div class="section-title">
+            <span>🚀</span> Projects
+          </div>
+          <% projects.forEach(function(proj) { %>
+          <div class="project-item">
+            <div class="project-name"><%= proj.name %></div>
+            <div class="project-description"><%= proj.description %></div>
+            <div class="project-tech">
+              <% proj.technologies.forEach(function(tech) { %>
+              <span class="tech-tag"><%= tech %></span>
+              <% }); %>
+            </div>
+            <% if (proj.showLink) { %>
+            <a href="<%= proj.link %>" class="project-link">🔗 View Project</a>
+            <% } %>
+          </div>
+          <% }); %>
+        </div>
+
+        <!-- Tools & Technologies -->
+        <div class="section">
+          <div class="section-title">
+            <span>🛠️</span> Tools & Technologies
+          </div>
+          <div class="tech-grid">
+            <% technologies.forEach(function(tech) { %>
+            <span class="tech-item"><%= tech %></span>
+            <% }); %>
+          </div>
+        </div>
+
+        <!-- Languages -->
+        <div class="section">
+          <div class="section-title">
+            <span>🌍</span> Languages
+          </div>
+          <% languages.forEach(function(lang) { %>
+          <div class="lang-item">
+            <span class="lang-name"><%= lang.name %></span>
+            <span class="lang-level"><%= lang.level %></span>
+          </div>
+          <% }); %>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Generated with bojuanDev Portfolio | <%= website %>
+    </div>
+  </div>
+</body>
+</html>

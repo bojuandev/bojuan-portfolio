@@ -7,33 +7,33 @@
 - **Components:** PascalCase (`Header.astro`, `ProjectItem.astro`)
 - **Utils/Types:** camelCase (`date-formatter.ts`, `tech.ts`)
 - **Styles:** camelCase (`global.css`)
-- **Pages:** lowercase con guiones (`index.astro`, `privacy-policy.astro`)
+- **Pages:** lowercase with hyphens (`index.astro`, `privacy-policy.astro`)
 
 ### Astro Components
 
-Los componentes `.astro` siguen esta estructura:
+`.astro` components follow this structure:
 
 ```astro
 ---
-// 1. Frontmatter: imports y logica de servidor
+// 1. Frontmatter: imports and server logic
 import Component from './Component.astro';
 const title = 'Hello';
 
 ---
 
-<!-- 2. Template HTML con expresiones {title} -->
+<!-- 2. HTML template with {title} expressions -->
 <div class="container">
   <h1>{title}</h1>
   <Component />
 </div>
 
-<!-- 3. Script del cliente (opcional, vanilla JS) -->
+<!-- 3. Client script (optional, vanilla JS) -->
 <script>
   // Client-side interactivity
 </script>
 
 <style>
-  /* 4. Scoped styles (opcional) */
+  /* 4. Scoped styles (optional) */
   .container {
     max-width: 1200px;
   }
@@ -44,7 +44,7 @@ const title = 'Hello';
 
 ```astro
 ---
-// Tipos nativos de Astro
+// Native Astro types
 interface Props {
   title: string;
   count?: number;
@@ -52,7 +52,7 @@ interface Props {
 
 const { title, count = 0 }: Props = Astro.props;
 
-// Tambien puedes usar type imports
+// You can also use type imports
 import type { TechType } from '../types/tech';
 ---
 ```
@@ -92,7 +92,7 @@ import { formatDate } from '../utils/date-formatter';
 
 ### Tailwind CSS
 
-El proyecto usa **Tailwind CSS v4** con el plugin de Vite:
+The project uses **Tailwind CSS v4** with the Vite plugin:
 
 ```javascript
 // astro.config.mjs
@@ -103,7 +103,7 @@ vite: {
 
 ### CSS Variables
 
-Variables definidas en `src/styles/global.css`:
+Variables defined in `src/styles/global.css`:
 
 ```css
 :root {
@@ -122,7 +122,7 @@ Variables definidas en `src/styles/global.css`:
 
 ### Tailwind Custom Colors
 
-Los colores `--primary` y `--secondary` pueden ser usados directamente en Tailwind:
+`--primary` and `--secondary` can be used directly in Tailwind:
 
 ```html
 <div class="bg-[--primary] text-[--secondary]">
@@ -136,7 +136,7 @@ Los colores `--primary` y `--secondary` pueden ser usados directamente en Tailwi
 
 ### Props Interface
 
-Definir interfaces de Props para componentes reutilizables:
+Define Props interfaces for reusable components:
 
 ```astro
 ---
@@ -168,12 +168,12 @@ const { title, subtitle = '', variant = 'primary' }: Props = Astro.props;
 
 ```
 src/
-├── components/      # Componentes reutilizables
-├── layouts/         # Layouts de pagina
-├── pages/          # Rutas/paginas
-├── styles/         # CSS global
-├── types/          # Tipos TypeScript
-└── utils/          # Funciones de utilidad
+├── components/      # Reusable components
+├── layouts/         # Page layouts
+├── pages/          # Routes/pages
+├── styles/         # Global CSS
+├── types/          # TypeScript types
+└── utils/          # Utility functions
 ```
 
 ---
