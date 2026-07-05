@@ -2,13 +2,13 @@
 
 ## Styling System
 
-El proyecto usa **Tailwind CSS v4** combinado con **CSS Variables** personalizadas.
+The project uses **Tailwind CSS v4** combined with **custom CSS Variables**.
 
 ---
 
 ## Tailwind CSS Configuration
 
-Tailwind se configura via el plugin de Vite en `astro.config.mjs`:
+Tailwind is configured via the Vite plugin in `astro.config.mjs`:
 
 ```javascript
 import tailwindcss from '@tailwindcss/vite';
@@ -20,13 +20,13 @@ export default defineConfig({
 });
 ```
 
-No hay archivo `tailwind.config.js` - Tailwind 4 no lo requiere.
+No `tailwind.config.js` file - Tailwind 4 doesn't require it.
 
 ---
 
 ## Global Styles
 
-**Archivo:** `src/styles/global.css`
+**File:** `src/styles/global.css`
 
 ```css
 @import "tailwindcss";
@@ -55,10 +55,10 @@ body {
 
 ### CSS Variables
 
-| Variable | Hex | Uso |
+| Variable | Hex | Use |
 |----------|-----|-----|
-| `--primary` | `#009dae` | Color principal - turquesa |
-| `--secondary` | `#ff4f6e` | Color secundario - rosa coral |
+| `--primary` | `#009dae` | Primary color - turquoise |
+| `--secondary` | `#ff4f6e` | Secondary color - coral pink |
 
 ### Usage in HTML
 
@@ -81,20 +81,20 @@ body {
 ## Fonts
 
 ### Poppins
-- **Uso:** Titulos, headings, elementos destacados
-- **Peso:** Varios (400, 500, 600, 700)
+- **Use:** Titles, headings, highlighted elements
+- **Weight:** Various (400, 500, 600, 700)
 - **Import:** `@fontsource/poppins`
 
 ### Questrial
-- **Uso:** Texto general, body copy
-- **Peso:** 400 (regular)
+- **Use:** General text, body copy
+- **Weight:** 400 (regular)
 - **Import:** `@fontsource/questrial`
 
 ---
 
 ## Font Classes
 
-Tailwind usa estas fuentes via `@theme` en global.css:
+Tailwind uses these fonts via `@theme` in global.css:
 
 ```html
 <h1 class="font-poppins font-bold">Title</h1>
@@ -106,11 +106,11 @@ Tailwind usa estas fuentes via `@theme` en global.css:
 ## Layout
 
 ### Max Width
-- Contenedor principal: `max-w-5xl` (Astro default)
+- Main container: `max-w-5xl` (Astro default)
 
 ### Spacing
-- Seccion padding: `px-4 py-8` (mobile), `px-8 py-16` (desktop)
-- Gap entre secciones: `gap-8`
+- Section padding: `px-4 py-8` (mobile), `px-8 py-16` (desktop)
+- Gap between sections: `gap-8`
 
 ### Responsive
 - Mobile first approach

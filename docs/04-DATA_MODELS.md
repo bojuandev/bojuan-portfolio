@@ -2,13 +2,13 @@
 
 ## Overview
 
-Este documento define los tipos TypeScript del proyecto. Todos los tipos estan en `src/types/`.
+This document defines the TypeScript types of the project. All types are in `src/types/`.
 
 ---
 
 ## TechType
 
-**Archivo:** `src/types/tech.ts`
+**File:** `src/types/tech.ts`
 
 ```typescript
 export type TechType =
@@ -44,7 +44,7 @@ export type TechType =
 
 ### TechType Usage
 
-Se usa para tipar las tecnologias usadas en cada proyecto:
+Used to type technologies used in each project:
 
 ```astro
 ---
@@ -91,9 +91,9 @@ interface Experience {
 
 ## Date Formatting
 
-**Archivo:** `src/utils/date-formatter.ts`
+**File:** `src/utils/date-formatter.ts`
 
-Funcion para formatear fechas de experiencia laboral:
+Function to format work experience dates:
 
 ```typescript
 export function formatDate(date: string): string;
