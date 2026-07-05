@@ -1,5 +1,4 @@
 ---
-
 ---
 
 <div class="w-[375px] h-[345px] lg:h-[460px] lg:w-[500px] relative">
@@ -63,14 +62,38 @@
       transform: translateY(0);
     }
   }
+  @keyframes floatRotate1 {
+    0%, 100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-12px) rotate(5deg);
+    }
+  }
+  @keyframes floatRotate2 {
+    0%, 100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-8px) rotate(-4deg);
+    }
+  }
+  @keyframes floatRotate3 {
+    0%, 100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-15px) rotate(6deg);
+    }
+  }
   .first-circle {
-    animation: fadeInSlideUp 0.6s ease-out 0s forwards;
+    animation: fadeInSlideUp 0.6s ease-out 0s forwards, floatRotate1 5s ease-in-out 0.6s infinite;
   }
   .second-circle {
-    animation: fadeInSlideUp 0.9s ease-out 0s forwards;
+    animation: fadeInSlideUp 0.9s ease-out 0s forwards, floatRotate2 6s ease-in-out 0.9s infinite;
   }
   .third-circle {
-    animation: fadeInSlideUp 0.11s ease-out 0s forwards;
+    animation: fadeInSlideUp 0.11s ease-out 0s forwards, floatRotate3 4s ease-in-out 0.11s infinite;
   }
 
   .profile {
