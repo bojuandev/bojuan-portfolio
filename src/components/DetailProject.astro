@@ -9,9 +9,10 @@ interface Props {
   githubLink?: string;
   projectLink?: string;
   tags?: TechType[];
+  hideCode?: boolean;
 }
 
-const { title, detail, githubLink, projectLink, tags } = Astro.props;
+const { title, detail, githubLink, projectLink, tags, hideCode } = Astro.props;
 ---
 
 <div class="flex flex-col gap-4">
@@ -27,7 +28,7 @@ const { title, detail, githubLink, projectLink, tags } = Astro.props;
 
   <div class="flex gap-4 justify-center md:justify-start">
     {
-      githubLink ? (
+      githubLink && !hideCode ? (
         <a href={githubLink} target="_blank">
           <Button variant="secondary" showLeftIcon leftIcon="github">
             Code

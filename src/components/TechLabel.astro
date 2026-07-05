@@ -4,6 +4,7 @@ import TailwindSvg from "../assets/tailwind.svg";
 import ThreeSvg from "../assets/threejs-logo.svg";
 import ReactSvg from "../assets/react.svg";
 import ExpoSvg from "../assets/expo.svg";
+import SparklesSvg from "../assets/sparkles.svg";
 import { type TechType } from "../types/tech";
 
 interface Props {
@@ -21,23 +22,27 @@ const getSvg = () => {
 
   if(tech === "Expo") return ExpoSvg
 
+  if(tech === "AI") return SparklesSvg
+
   return TailwindSvg;
 };
 
 const getBgColor =() => {
     if(["Next.js", "Three.js", "Expo"].includes(tech)) return "bg-black"
     if(["React", "React Native"].includes(tech)) return "bg-[#0074a6]"
+    if(tech === "AI") return "bg-white"
     return "bg-[#133258]"
 }
 
 const ComponentSvg = getSvg();
 const bgColor = getBgColor()
+const isAi = tech === "AI";
 ---
 
-<div class=`flex items-center gap-1 px-2 py-1 rounded-2xl text-sm ${bgColor}`>
-  <ComponentSvg class="w-4 h-4" />
+<div class={`flex items-center gap-1 px-2 py-1 rounded-2xl text-sm ${bgColor} ${isAi ? 'border border-yellow-400' : ''}`}>
+  <ComponentSvg class={`w-4 h-4 ${isAi ? 'text-yellow-500' : 'text-white'}`} />
 
-  <span class="text-white">
+  <span class={isAi ? "text-black" : "text-white"}>
     {tech}
   </span>
 </div>
