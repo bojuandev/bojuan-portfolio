@@ -61,7 +61,7 @@ const cvData = {
       name: "Atlas San Juan",
       description: "Map-centric tourism web app for San Juan de Riobamba with interactive 3D maps and POI discovery.",
       technologies: ["Next.js", "Three.js", "AI"],
-      link: "https://bojuan.dev",
+      link: "https://atlas-san-juan.vercel.app",
       showLink: true
     },
     {
